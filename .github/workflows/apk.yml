@@ -5,6 +5,13 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - name: Find project
+        run: |
+          if [ -f TakeTube.zip ]; then unzip -o TakeTube.zip -x '.github/*'; fi
+          f=$(find . -name settings.gradle | head -n 1)
+          if [ -z "$f" ]; then echo "settings.gradle не найден"; ls -R; exit 1; fi
+          d=$(dirname "$f")
+          if [ "$d" != "." ]; then cp -a "$d"/. .; fi
       - uses: actions/setup-java@v4
         with: { distribution: temurin, java-version: 17 }
       - uses: gradle/actions/setup-gradle@v4
